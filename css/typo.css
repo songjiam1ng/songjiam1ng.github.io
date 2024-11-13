@@ -1,7 +1,7 @@
 @charset "utf-8";
 @font-face {
-  font-family: 'DQZ';
-  src: url('/fonts/DQZ.ttf') format('truetype');
+  font-family: 'LXGW1';
+  src: url('/fonts/LXGW1.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
@@ -39,7 +39,7 @@ audio, canvas, video {
 
 /* 要注意表单元素并不继承父级 font 的问题 */
 body, button, input, select, textarea {
-  font: 300 1em/1.8 'DQZ', Lantinghei SC, Microsoft Yahei, Hiragino Sans GB, Microsoft Sans Serif, WenQuanYi Micro Hei, sans-serif;
+  font: 300 1em/1.8 'LXGW1', Lantinghei SC, Microsoft Yahei, Hiragino Sans GB, Microsoft Sans Serif, WenQuanYi Micro Hei, sans-serif;
 }
 
 button::-moz-focus-inner,
@@ -248,10 +248,10 @@ strong, b {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'DQZ', Microsoft Yahei, Hiragino Sans GB, Microsoft Sans Serif, WenQuanYi Micro Hei, sans-serif;Verdana, /*Helvetica Neue,*/
+  font-family: 'LXGW1', Microsoft Yahei, Hiragino Sans GB, Microsoft Sans Serif, WenQuanYi Micro Hei, sans-serif;Verdana, /*Helvetica Neue,*/
   font-weight: 100;
   color: #000;
-  line-height: 1.35;
+  line-height: 1.35; 
 }
 
 /* 标题应该更贴紧内容，并与其他块区分，margin 值要相应做优化 */
