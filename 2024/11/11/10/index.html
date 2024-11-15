@@ -6,7 +6,7 @@
 	<link rel="shortcut icon" href="abc/head1.png">
 	
 			    <title>
-    明
+    明的主页
     </title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
@@ -179,25 +179,31 @@
   // 获取视频元素
   const video = document.getElementById('video');
 
-  // 当视频加载完成时，生成第一帧图片并设置为封面
-  video.addEventListener('loadeddata', function () {
+  // 等待视频元数据加载完成再获取第一帧
+  video.addEventListener('loadedmetadata', function () {
+    // 创建一个canvas元素
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
 
-    // 设置画布尺寸与视频相同
+    // 设置画布大小与视频一致
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
 
-    // 将视频的第一帧绘制到画布上
-    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    // 等待视频加载至少一帧并绘制到canvas
+    video.currentTime = 0;  // 设置视频播放到第一帧
+    video.addEventListener('seeked', function () {
+      // 在seeked事件触发后，确保第一帧已经加载
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-    // 将画布转换为图片URL
-    const firstFrameUrl = canvas.toDataURL();
+      // 将canvas内容转换为Data URL
+      const firstFrameUrl = canvas.toDataURL();
 
-    // 设置视频的 poster 属性为生成的第一帧图片
-    video.poster = firstFrameUrl;
+      // 设置视频的poster为生成的第一帧图片
+      video.poster = firstFrameUrl;
+    });
   });
 </script>
+
             </div>
 
             <!-- Post Comments -->
