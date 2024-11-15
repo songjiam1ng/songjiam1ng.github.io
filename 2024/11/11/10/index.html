@@ -157,7 +157,7 @@
             <!-- Post -->
             <div class="typo" style="padding: 3rem;">
                 <div class="video-container">
-  <video controls poster="/abc/22778e5bcc066240ccc898a1bafe27a.jpg">
+  <video id="video" controls>
     <source src="/abc/e4576349ce2d07c01352f3a2fdf84aa8.mp4" type="video/mp4">
     你的浏览器不支持视频标签。
   </video>
@@ -175,6 +175,34 @@
     height: auto; /* 高度自适应宽度，保持视频比例 */
   }
 </style>
+
+<script>
+  // 获取视频元素
+  const video = document.getElementById('video');
+
+  // 等待视频的元数据加载完成（包括尺寸信息）
+  video.addEventListener('loadedmetadata', function () {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    
+    // 设置canvas大小与视频一致
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    // 跳转到视频的第一帧
+    video.currentTime = 0;
+
+    // 监听视频跳转到第一帧的事件
+    video.addEventListener('seeked', function () {
+      // 将视频的第一帧绘制到canvas上
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      // 将canvas内容转换为Data URL，并设置为视频的poster
+      const firstFrameUrl = canvas.toDataURL();
+      video.poster = firstFrameUrl;  // 将视频的封面设置为第一帧
+    });
+  });
+</script>
 
             </div>
 
