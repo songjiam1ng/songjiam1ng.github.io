@@ -182,24 +182,25 @@
 
   // 等待视频的元数据加载完成（包括尺寸信息）
   video.addEventListener('loadedmetadata', function () {
+    // 创建canvas元素
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
-    
-    // 设置canvas大小与视频一致
+
+    // 设置canvas尺寸为视频的尺寸
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
 
-    // 跳转到视频的第一帧
+    // 跳转到视频的第一帧（不播放）
     video.currentTime = 0;
 
-    // 监听视频跳转到第一帧的事件
+    // 等待视频跳转到第一帧
     video.addEventListener('seeked', function () {
-      // 将视频的第一帧绘制到canvas上
+      // 将第一帧绘制到canvas上
       context.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-      // 将canvas内容转换为Data URL，并设置为视频的poster
+      // 获取canvas的Data URL并设置为视频的封面图
       const firstFrameUrl = canvas.toDataURL();
-      video.poster = firstFrameUrl;  // 将视频的封面设置为第一帧
+      video.poster = firstFrameUrl;  // 设置封面图为第一帧
     });
   });
 </script>
