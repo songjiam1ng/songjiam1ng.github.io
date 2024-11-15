@@ -157,52 +157,24 @@
             <!-- Post -->
             <div class="typo" style="padding: 3rem;">
                 <div class="video-container">
-  <video id="video" controls>
+  <video controls poster="/abc/22778e5bcc066240ccc898a1bafe27a.jpg">
     <source src="/abc/e4576349ce2d07c01352f3a2fdf84aa8.mp4" type="video/mp4">
     你的浏览器不支持视频标签。
   </video>
 </div>
 
 <style>
+  /* 视频容器：设置为响应式并居中 */
   .video-container {
-    max-width: 100%;
-    margin: 0 auto;
+    max-width: 100%; /* 限制容器最大宽度为100% */
+    margin: 0 auto; /* 确保容器居中 */
   }
 
   .video-container video {
-    width: 100%;
-    height: auto;
+    width: 100%;  /* 宽度自适应容器 */
+    height: auto; /* 高度自适应宽度，保持视频比例 */
   }
 </style>
-
-<script>
-  // 获取视频元素
-  const video = document.getElementById('video');
-
-  // 等待视频元数据加载完成再获取第一帧
-  video.addEventListener('loadedmetadata', function () {
-    // 创建一个canvas元素
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('2d');
-
-    // 设置画布大小与视频一致
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-
-    // 等待视频加载至少一帧并绘制到canvas
-    video.currentTime = 0;  // 设置视频播放到第一帧
-    video.addEventListener('seeked', function () {
-      // 在seeked事件触发后，确保第一帧已经加载
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-      // 将canvas内容转换为Data URL
-      const firstFrameUrl = canvas.toDataURL();
-
-      // 设置视频的poster为生成的第一帧图片
-      video.poster = firstFrameUrl;
-    });
-  });
-</script>
 
             </div>
 
