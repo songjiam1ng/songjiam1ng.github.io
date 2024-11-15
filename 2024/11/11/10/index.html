@@ -157,26 +157,47 @@
             <!-- Post -->
             <div class="typo" style="padding: 3rem;">
                 <div class="video-container">
-  <video controls>
+  <video id="video" controls>
     <source src="/abc/e4576349ce2d07c01352f3a2fdf84aa8.mp4" type="video/mp4">
     你的浏览器不支持视频标签。
   </video>
 </div>
 
 <style>
-  /* 视频容器：设置为响应式并居中 */
   .video-container {
-    max-width: 100%; /* 限制容器最大宽度为100% */
-    margin: 0 auto; /* 确保容器居中 */
+    max-width: 100%;
+    margin: 0 auto;
   }
 
   .video-container video {
-    width: 100%;  /* 宽度自适应容器 */
-    height: auto; /* 高度自适应宽度，保持视频比例 */
+    width: 100%;
+    height: auto;
   }
 </style>
 
+<script>
+  // 获取视频元素
+  const video = document.getElementById('video');
 
+  // 当视频加载完成时，生成第一帧图片并设置为封面
+  video.addEventListener('loadeddata', function () {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+
+    // 设置画布尺寸与视频相同
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    // 将视频的第一帧绘制到画布上
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    // 将画布转换为图片URL
+    const firstFrameUrl = canvas.toDataURL();
+
+    // 设置视频的 poster 属性为生成的第一帧图片
+    video.poster = firstFrameUrl;
+  });
+</script>
             </div>
 
             <!-- Post Comments -->
