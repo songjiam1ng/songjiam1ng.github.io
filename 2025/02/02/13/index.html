@@ -151,12 +151,63 @@
 </nav>
 
         <div id="main" >
-            <div class ="post_page_title_img" style="height: 25rem;background-image: url(/abc/20241129095704.jpg);background-position: center; background-repeat:no-repeat; background-size:cover;-moz-background-size:cover;overflow:hidden;" >
-                <a href="#" style="padding: 4rem 4rem 2rem 4rem ;"><h2 >宴席的准备</h2></a>
+            <div class ="post_page_title_img" style="height: 25rem;background-image: url(/abc/e2c593d4e5eec8f3faf098f2f0d38df.jpg);background-position: center; background-repeat:no-repeat; background-size:cover;-moz-background-size:cover;overflow:hidden;" >
+                <a href="#" style="padding: 4rem 4rem 2rem 4rem ;"><h2 >Ningbo Center Building</h2></a>
             </div>
             <!-- Post -->
             <div class="typo" style="padding: 3rem;">
-                <p><img src="/abc/20241129095704.jpg" alt="My Image"><br><img src="/abc/20241129100017.jpg" alt="My Image"><br><img src="/abc/20241129100025.jpg" alt="My Image"></p>
+                <div class="video-container">
+  <video id="video" controls>
+    <source src="/abc/nb.mp4" type="video/mp4">
+    你的浏览器不支持视频标签。
+  </video>
+</div>
+
+<style>
+  /* 视频容器：设置为响应式并居中 */
+  .video-container {
+    display: flex;
+    justify-content: center;  /* 水平居中 */
+    align-items: center;  /* 垂直居中 */
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .video-container video {
+    width: auto;  /* 保持原始宽高比 */
+    max-width: 100%; /* 防止超出容器 */
+    max-height: 100vh; /* 限制最大高度，避免竖屏视频过大 */
+  }
+</style>
+
+<script>
+  // 获取视频元素
+  const video = document.getElementById('video');
+
+  // 等待视频的元数据加载完成（包括尺寸信息）
+  video.addEventListener('loadedmetadata', function () {
+    // 创建canvas元素
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+
+    // 设置canvas尺寸为视频的尺寸
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    // 跳转到视频的第一帧（不播放）
+    video.currentTime = 0;
+
+    // 等待视频跳转到第一帧
+    video.addEventListener('seeked', function () {
+      // 将第一帧绘制到canvas上
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      // 获取canvas的Data URL并设置为视频的封面图
+      const firstFrameUrl = canvas.toDataURL();
+      video.poster = firstFrameUrl;  // 设置封面图为第一帧
+    });
+  });
+</script>
 
             </div>
 
