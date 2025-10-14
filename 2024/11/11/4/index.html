@@ -151,13 +151,60 @@
 </nav>
 
         <div id="main" >
-            <div class ="post_page_title_img" style="height: 25rem;background-image: url(/img/bg1.jpg);background-position: center; background-repeat:no-repeat; background-size:cover;-moz-background-size:cover;overflow:hidden;" >
-                <a href="#" style="padding: 4rem 4rem 2rem 4rem ;"><h2 >Hello</h2></a>
+            <div class ="post_page_title_img" style="height: 25rem;background-image: url(/abc/22778e5bcc066240ccc898a1bafe27a.jpg);background-position: center; background-repeat:no-repeat; background-size:cover;-moz-background-size:cover;overflow:hidden;" >
+                <a href="#" style="padding: 4rem 4rem 2rem 4rem ;"><h2 >试驾Su7 Max</h2></a>
             </div>
             <!-- Post -->
             <div class="typo" style="padding: 3rem;">
-                <h5 id="姓名：SJM"><a href="#姓名：SJM" class="headerlink" title="姓名：SJM"></a>姓名：SJM</h5><h5 id="性别：男"><a href="#性别：男" class="headerlink" title="性别：男"></a>性别：男</h5><h5 id="出生年份：2001年"><a href="#出生年份：2001年" class="headerlink" title="出生年份：2001年"></a>出生年份：2001年</h5><h5 id="Wechat：1637732235"><a href="#Wechat：1637732235" class="headerlink" title="Wechat：1637732235"></a>Wechat：1637732235</h5><h5 id="本网站框架：Hexo-GitHub-pages-Cloudflare-pages"><a href="#本网站框架：Hexo-GitHub-pages-Cloudflare-pages" class="headerlink" title="本网站框架：Hexo + GitHub pages+ Cloudflare pages"></a>本网站框架：Hexo + GitHub pages+ Cloudflare pages</h5><h3 id="右是我，Location-Zhongyuan-tower-Zhengzhou-Date-Summer-2022"><a href="#右是我，Location-Zhongyuan-tower-Zhengzhou-Date-Summer-2022" class="headerlink" title="右是我，Location: Zhongyuan tower, Zhengzhou.  Date:Summer 2022."></a>右是我，Location: Zhongyuan tower, Zhengzhou.  Date:Summer 2022.</h3><p><img src="/./abc/0.jpg" alt="My Image"><br><img src="/./abc/11.jpg" alt="My Image"></p>
-<h6 id="无朋友圈，无说说，无抖音，b站也无动态，就在这里分享吧-只是一个简单记录生活的博客，没有技术分享，非计算机科班出身哦"><a href="#无朋友圈，无说说，无抖音，b站也无动态，就在这里分享吧-只是一个简单记录生活的博客，没有技术分享，非计算机科班出身哦" class="headerlink" title="无朋友圈，无说说，无抖音，b站也无动态，就在这里分享吧:) 只是一个简单记录生活的博客，没有技术分享，非计算机科班出身哦~"></a>无朋友圈，无说说，无抖音，b站也无动态，就在这里分享吧:) 只是一个简单记录生活的博客，没有技术分享，非计算机科班出身哦~</h6>
+                <div class="video-container">
+  <video id="video" controls>
+    <source src="/abc/e4576349ce2d07c01352f3a2fdf84aa8.mp4" type="video/mp4">
+    你的浏览器不支持视频标签。
+  </video>
+</div>
+
+<style>
+  /* 视频容器：设置为响应式并居中 */
+  .video-container {
+    max-width: 100%; /* 限制容器最大宽度为100% */
+    margin: 0 auto; /* 确保容器居中 */
+  }
+
+  .video-container video {
+    width: 100%;  /* 宽度自适应容器 */
+    height: auto; /* 高度自适应宽度，保持视频比例 */
+  }
+</style>
+
+<script>
+  // 获取视频元素
+  const video = document.getElementById('video');
+
+  // 等待视频的元数据加载完成（包括尺寸信息）
+  video.addEventListener('loadedmetadata', function () {
+    // 创建canvas元素
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+
+    // 设置canvas尺寸为视频的尺寸
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    // 跳转到视频的第一帧（不播放）
+    video.currentTime = 0;
+
+    // 等待视频跳转到第一帧
+    video.addEventListener('seeked', function () {
+      // 将第一帧绘制到canvas上
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      // 获取canvas的Data URL并设置为视频的封面图
+      const firstFrameUrl = canvas.toDataURL();
+      video.poster = firstFrameUrl;  // 设置封面图为第一帧
+    });
+  });
+</script>
+
             </div>
 
             <!-- Post Comments -->
