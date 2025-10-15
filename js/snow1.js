@@ -1,128 +1,107 @@
-/*样式二*/
-/* 控制下雪 */
-function snowFall(snow) {
-    /* 可配置属性 */
-    snow = snow || {};
-    this.maxFlake = snow.maxFlake || 200;   /* 最多片数 */
-    this.flakeSize = snow.flakeSize || 10;  /* 雪花形状 */
-    this.fallSpeed = snow.fallSpeed || 0.9;   /* 坠落速度 */
+/* 优化雪花特效：低占用，左右幅度小，保留随机性 */
+function SnowFall(options) {
+    options = options || {};
+    this.maxFlake = options.maxFlake || 60;   // 雪花数量
+    this.flakeSize = options.flakeSize || 10; // 雪花最大尺寸
+    this.fallSpeed = options.fallSpeed || 0.9;// 雪花下落速度
+    this.horizontalAmplitude = options.horizontalAmplitude || 0.2; // 左右摆动幅度
 }
-/* 兼容写法 */
-requestAnimationFrame = window.requestAnimationFrame ||
-    window.mozRequestAnimationFrame ||
-    window.webkitRequestAnimationFrame ||
-    window.msRequestAnimationFrame ||
-    window.oRequestAnimationFrame ||
-    function(callback) { setTimeout(callback, 1000 / 60); };
 
-cancelAnimationFrame = window.cancelAnimationFrame ||
-    window.mozCancelAnimationFrame ||
-    window.webkitCancelAnimationFrame ||
-    window.msCancelAnimationFrame ||
-    window.oCancelAnimationFrame;
-/* 开始下雪 */
-snowFall.prototype.start = function(){
-    /* 创建画布 */
-    snowCanvas.apply(this);
-    /* 创建雪花形状 */
-    createFlakes.apply(this);
-    /* 画雪 */
-    drawSnow.apply(this)
-}
-/* 创建画布 */
-function snowCanvas() {
-    /* 添加Dom结点 */
-    var snowcanvas = document.createElement("canvas");
-    snowcanvas.id = "snowfall";
-    snowcanvas.width = window.innerWidth;
-    snowcanvas.height = document.body.clientHeight;
-    snowcanvas.setAttribute("style", "position:absolute; top: 0; left: 0; z-index: 1; pointer-events: none;");
-    document.getElementsByTagName("body")[0].appendChild(snowcanvas);
-    this.canvas = snowcanvas;
-    this.ctx = snowcanvas.getContext("2d");
-    /* 窗口大小改变的处理 */
-    window.onresize = function() {
-        snowcanvas.width = window.innerWidth;
-        /* snowcanvas.height = window.innerHeight */
-    }
-}
-/* 雪运动对象 */
-function flakeMove(canvasWidth, canvasHeight, flakeSize, fallSpeed) {
-    this.x = Math.floor(Math.random() * canvasWidth);   /* x坐标 */
-    this.y = Math.floor(Math.random() * canvasHeight);  /* y坐标 */
-    this.size = Math.random() * flakeSize + 2;          /* 形状 */
-    this.maxSize = flakeSize;                           /* 最大形状 */
-    this.speed = Math.random() * 1.1 + fallSpeed;         /* 坠落速度 */
-    this.fallSpeed = fallSpeed;                         /* 坠落速度 */
-    this.velY = this.speed;                             /* Y方向速度 */
-    this.velX = 0;                                      /* X方向速度 */
-    this.stepSize = Math.random() / 30;                 /* 步长 */
-    this.step = 0                                       /* 步数 */
-}
-flakeMove.prototype.update = function() {
-    var x = this.x,
-        y = this.y;
-    /* 左右摆动(余弦) */
-    this.velX *= 0.8;
-    if (this.velY <= this.speed) {
-        this.velY = this.speed
-    }
-    this.velX += Math.cos(this.step += .05) * this.stepSize;
+SnowFall.prototype.start = function() {
+    this.createCanvas();
+    this.createFlakes();
+    this.loop();
+};
 
-    this.y += this.velY;
-    this.x += this.velX;
-    /* 飞出边界的处理 */
-    if (this.x >= canvas.width || this.x <= 0 || this.y >= canvas.height || this.y <= 0) {
-        this.reset(canvas.width, canvas.height)
-    }
-};
-/* 飞出边界-放置最顶端继续坠落 */
-flakeMove.prototype.reset = function(width, height) {
-    this.x = Math.floor(Math.random() * width);
-    this.y = 0;
-    this.size = Math.random() * this.maxSize + 2;
-    this.speed = Math.random() * 1 + this.fallSpeed;
-    this.velY = this.speed;
-    this.velX = 0;
-};
-// 渲染雪花-随机形状（此处可修改雪花颜色！！！）
-flakeMove.prototype.render = function(ctx) {
-    var snowFlake = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size);
-    snowFlake.addColorStop(0, "rgba(255, 255, 255, 0.9)");  /* 此处是雪花颜色，默认是白色 */
-    snowFlake.addColorStop(.5, "rgba(255, 255, 255, 0.5)"); /* 若要改为其他颜色，请自行查 */
-    snowFlake.addColorStop(1, "rgba(255, 255, 255, 0)");    /* 找16进制的RGB 颜色代码。 */
-    ctx.save();
-    ctx.fillStyle = snowFlake;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-};
-/* 创建雪花-定义形状 */
-function createFlakes() {
-    var maxFlake = this.maxFlake,
-        flakes = this.flakes = [],
-        canvas = this.canvas;
-    for (var i = 0; i < maxFlake; i++) {
-        flakes.push(new flakeMove(canvas.width, canvas.height, this.flakeSize, this.fallSpeed))
-    }
-}
-/* 画雪 */
-function drawSnow() {
-    var maxFlake = this.maxFlake,
-        flakes = this.flakes;
-    ctx = this.ctx, canvas = this.canvas, that = this;
-    /* 清空雪花 */
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (var e = 0; e < maxFlake; e++) {
-        flakes[e].update();
-        flakes[e].render(ctx);
-    }
-    /*  一帧一帧的画 */
-    this.loop = requestAnimationFrame(function() {
-        drawSnow.apply(that);
+SnowFall.prototype.createCanvas = function() {
+    var canvas = document.createElement("canvas");
+    canvas.id = "snowfall";
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    canvas.style.position = "fixed";
+    canvas.style.top = "0";
+    canvas.style.left = "0";
+    canvas.style.zIndex = "1";
+    canvas.style.pointerEvents = "none";
+    canvas.style.display = "block";
+    document.body.appendChild(canvas);
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
+
+    window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
     });
-}
-/* 调用及控制方法 */
-var snow = new snowFall({maxFlake:60});
+};
+
+SnowFall.prototype.createFlakes = function() {
+    this.flakes = [];
+    const width = this.canvas.width;
+    const height = this.canvas.height;
+
+    for (let i = 0; i < this.maxFlake; i++) {
+        this.flakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: Math.random() * this.flakeSize + 2,
+            speed: Math.random() * 0.6 + this.fallSpeed,
+            step: Math.random() * Math.PI * 2,
+            stepSize: Math.random() / 50, // 控制左右摆动速度
+            horizontalAmplitude: Math.random() * this.horizontalAmplitude
+        });
+    }
+};
+
+SnowFall.prototype.updateFlakes = function() {
+    const width = this.canvas.width;
+    const height = this.canvas.height;
+
+    for (let flake of this.flakes) {
+        flake.step += flake.stepSize;
+        flake.y += flake.speed;
+        flake.x += Math.cos(flake.step) * flake.horizontalAmplitude; // 左右幅度小
+
+        // 出屏幕重置
+        if (flake.y > height) {
+            flake.y = 0;
+            flake.x = Math.random() * width;
+        }
+        if (flake.x > width) flake.x = 0;
+        if (flake.x < 0) flake.x = width;
+    }
+};
+
+SnowFall.prototype.renderFlakes = function() {
+    const ctx = this.ctx;
+    const width = this.canvas.width;
+    const height = this.canvas.height;
+
+    ctx.clearRect(0, 0, width, height);
+
+    for (let flake of this.flakes) {
+        // 保留原来的颜色和透明度
+        const gradient = ctx.createRadialGradient(flake.x, flake.y, 0, flake.x, flake.y, flake.size);
+        gradient.addColorStop(0, "rgba(255,255,255,0.9)");
+        gradient.addColorStop(0.5, "rgba(255,255,255,0.5)");
+        gradient.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+};
+
+SnowFall.prototype.loop = function() {
+    this.updateFlakes();
+    this.renderFlakes();
+    requestAnimationFrame(() => this.loop());
+};
+
+// 使用示例
+var snow = new SnowFall({
+    maxFlake: 35, 
+    flakeSize: 10, 
+    fallSpeed: 0.9, 
+    horizontalAmplitude: 0.2 // 调小摆动幅度
+});
 snow.start();
